@@ -1,63 +1,166 @@
-import Image from "next/image";
+"use client";
+import { useState } from "react";
+
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
+import { Loader2, Upload, Wand2, Settings } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import CodeEditor from "@/components/ui/CodeEditor";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className=" min-h-screen bg-background">
+      <header className="border-b border-theme bg-card">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <h1 className="text-2xl font-bold text-foreground">CodeMentor AI</h1>
+          {/* <Dialog open={showSettings} onOpenChange={setShowSettings}>
+            <DialogTrigger asChild>
+              <Button variant="outline" size="icon">
+                <Settings className="h-4 w-4" />
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>API Settings</DialogTitle>
+                <DialogDescription>
+                  Enter your Gemini API key. Get one at{" "}
+                  <a
+                    href="https://aistudio.google.com/app/apikey"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary hover:underline"
+                  >
+                    Google AI Studio
+                  </a>
+                </DialogDescription>
+              </DialogHeader>
+              <div className="space-y-4">
+                <Input
+                  type="password"
+                  placeholder="Enter Gemini API Key"
+                  value={apiKey}
+                  onChange={(e) => setApiKey(e.target.value)}
+                />
+              </div>
+            </DialogContent>
+          </Dialog> */}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+
+      <main className="container mx-auto p-4">
+        <div className="grid lg:grid-cols-2 gap-6">
+          {/* Input Section */}
+          <div className="space-y-4">
+            <div className="bg-card border border-theme rounded-lg p-4 space-y-4">
+              <h2 className="text-lg font-semibold text-foreground">Input</h2>
+
+              <div>
+                <label className="block text-sm font-medium text-muted-foreground mb-2">
+                  Upload File
+                </label>
+                <div className="flex gap-2 text-white">
+                  <Input
+                    type="file"
+                    // onChange={handleFileUpload}
+                    accept=".js,.jsx,.ts,.tsx,.py,.java,.cpp,.c,.html,.css"
+                    className="flex-1"
+                  />
+                  <Button variant="outline" size="icon">
+                    <Upload className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-muted-foreground mb-2">
+                  Description (Optional)
+                </label>
+                <Textarea
+                  // placeholder="Describe what this code does or what you want to improve..."
+                  placeholder={"Describe what this code does or what you want to improve..."}
+                  // value={description}
+                  // onChange={(e) => setDescription(e.target.value)}
+                  rows={3}
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="block text-sm font-medium text-muted-foreground">
+                    Code Editor
+                  </label>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    // onClick={formatCode}
+                  >
+                    Format
+                  </Button>
+                </div>
+                <CodeEditor
+                // value={inputCode}
+                // onChange={setInputCode}
+                />
+              </div>
+
+              <Button
+                // onClick={analyzeCode}
+                // disabled={isAnalyzing}
+                className="w-full"
+              >
+                {/* {isAnalyzing ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Analyzing...
+                  </>
+                ) : (
+                  <>
+                    <Wand2 className="mr-2 h-4 w-4" />
+                    Analyze Code
+                  </>
+                )} */}
+              </Button>
+            </div>
+          </div>
+
+          {/* Output Section */}
+          <div className="space-y-4">
+            <div className="bg-card border border-theme rounded-lg p-4 space-y-4">
+              <h2 className="text-lg font-semibold text-foreground">Output</h2>
+
+              <div>
+                <label className="block text-sm font-medium text-muted-foreground mb-2">
+                  AI Feedback
+                </label>
+                <Textarea
+                  // value={feedback}
+                  readOnly
+                  placeholder="AI feedback will appear here..."
+                  rows={8}
+                  className="resize-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-muted-foreground mb-2">
+                  Improved Code
+                </label>
+                <CodeEditor
+                  // value={improvedCode}
+                  onChange={() => {}}
+                  readOnly
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </main>
     </div>
