@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 export default function ThemeToggleButton({ className }) {
-    const [theme, setTheme] = useState('light')
+    const [theme, setTheme] = useState('dark')
 
     // Apply theme to document
     useEffect(() => {

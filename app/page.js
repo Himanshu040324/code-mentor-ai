@@ -1,5 +1,5 @@
 "use client";
-import { startTransition, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -7,8 +7,8 @@ import { Loader2, Wand2 } from "lucide-react";
 import CodeEditor from "@/components/ui/CodeEditor";
 import { toast, Toaster } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
-import ThemeSlider from "@/components/ThemeSlider";
 import ThemeToggleButton from "@/components/ThemeToggleButton";
+
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
